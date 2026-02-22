@@ -1,0 +1,20 @@
+_target_: src.models.components.heads.graph_classification_head.GraphClassificationHead
+in_channels: ${model.backbone.out_channels}
+out_channels: ${data.num_classes}
+hidden_channels: 64
+num_layers: 2
+dropout: 0.5
+pooling: mean
+activation: relu
+
+loss_fn:
+  _target_: torch.nn.CrossEntropyLoss
+
+metrics:
+  accuracy:
+    _target_: torchmetrics.classification.MulticlassAccuracy
+    num_classes: ${data.num_classes}
+  f1:
+    _target_: torchmetrics.classification.MulticlassF1Score
+    num_classes: ${data.num_classes}
+    average: macro

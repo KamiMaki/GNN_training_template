@@ -1,0 +1,24 @@
+# Tabular DNN model configuration
+# Combines TabularMLPBackbone with a task-specific head
+
+_target_: src.models.tabular_module.TabularDNNModule
+
+defaults:
+  - backbone: tabular_mlp
+  - head: tabular_classification
+  - _self_
+
+optimizer:
+  _target_: torch.optim.Adam
+  _partial_: true
+  lr: 0.001
+  weight_decay: 1e-5
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 10
+
+compile: false

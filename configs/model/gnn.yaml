@@ -1,0 +1,16 @@
+_target_: src.models.gnn_module.GNNModule
+
+defaults:
+  - backbone: gcn
+  - head: node_classification
+  - _self_
+
+optimizer:
+  _target_: torch.optim.Adam
+  _partial_: true
+  lr: 0.01
+  weight_decay: 5e-4
+
+scheduler: null
+
+compile: false

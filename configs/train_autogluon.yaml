@@ -1,0 +1,24 @@
+# AutoGluon training configuration
+# Entry point: python src/automl/train_autogluon.py
+
+defaults:
+  - _self_
+  - paths: default
+  - automl: autogluon
+  - extras: default
+  - hydra: default
+  - optional logger: mlflow
+
+# Data configuration
+data:
+  data_dir: ${paths.data_dir}/penguins
+  full_file: penguins.csv
+  train_file: train.csv
+  val_file: val.csv
+  test_file: test.csv
+
+# Random seed
+seed: 42
+
+# Task name for logging
+task_name: autogluon_penguins

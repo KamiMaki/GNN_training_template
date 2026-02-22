@@ -1,0 +1,15 @@
+_target_: src.models.components.heads.link_prediction_head.LinkPredictionHead
+in_channels: ${model.backbone.out_channels}
+hidden_channels: 64
+decode_type: dot
+dropout: 0.0
+activation: relu
+
+loss_fn:
+  _target_: torch.nn.BCEWithLogitsLoss
+
+metrics:
+  accuracy:
+    _target_: torchmetrics.classification.BinaryAccuracy
+  auc:
+    _target_: torchmetrics.classification.BinaryAUROC

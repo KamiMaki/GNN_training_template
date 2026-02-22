@@ -1,0 +1,54 @@
+# @package _global_
+#
+# Penguins DNN Classification Experiment
+# Train a deep neural network on the Penguins dataset
+#
+# Usage:
+#   python src/train.py experiment=penguins_dnn
+#   python src/train.py experiment=penguins_dnn model.backbone.hidden_channels=256
+#   python src/train.py experiment=penguins_dnn trainer.max_epochs=200
+
+defaults:
+  - override /data: penguins
+  - override /model: tabular_dnn
+  - override /model/backbone: tabular_mlp
+  - override /model/head: tabular_classification
+  - override /callbacks: default
+  - override /logger: mlflow
+  - override /trainer: default
+
+# Experiment metadata
+tags: ["penguins", "tabular", "dnn", "classification"]
+
+# Random seed for reproducibility
+seed: 42
+
+# Trainer settings
+trainer:
+  min_epochs: 10
+  max_epochs: 100
+
+# Model settings
+model:
+  backbone:
+    hidden_channels: 128
+    num_layers: 3
+    dropout: 0.2
+    embedding_dim: 8
+  optimizer:
+    lr: 0.001
+    weight_decay: 1e-5
+
+# Data settings
+data:
+  batch_size: 32
+
+# Callbacks
+callbacks:
+  model_checkpoint:
+    monitor: "val/accuracy"
+    mode: "max"
+  early_stopping:
+    monitor: "val/accuracy"
+    mode: "max"
+    patience: 15

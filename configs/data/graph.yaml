@@ -1,0 +1,65 @@
+# Graph DataModule configuration
+# Loads multiple pre-processed PyG .pt files with full ML preprocessing pipeline.
+#
+# Usage:
+#   python src/train.py data=graph model=gnn
+#
+# CLI overrides:
+#   python src/train.py data=graph data.split.method=pattern data.split.train_pattern="train_*.pt"
+#   python src/train.py data=graph 'data.remove_node_features=["col_A", "col_B"]'
+#   python src/train.py data=graph data.normalize.enabled=true data.normalize.method=standard
+
+_target_: src.data.graph_datamodule.GraphDataModule
+
+data_dir: ${paths.data_dir}/graphs
+file_pattern: "*.pt"
+batch_size: 32
+num_workers: 0
+pin_memory: false
+
+# --- Split configuration ---
+# method: "ratio" | "pattern" | "file_list"
+split:
+  method: ratio
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+  # For method: pattern
+  # train_pattern: "train_*.pt"
+  # val_pattern: "val_*.pt"
+  # test_pattern: "test_*.pt"
+  # For method: file_list
+  # train_files: ["graph_001.pt", "graph_002.pt"]
+  # val_files: ["graph_003.pt"]
+  # test_files: ["graph_004.pt"]
+
+# --- Feature removal ---
+# Column names to drop from data.x (matched against data.node_attr_name)
+remove_node_features: []
+# Column names to drop from data.edge_attr (matched against data.edge_attr_name)
+remove_edge_features: []
+
+# --- Normalization ---
+normalize:
+  enabled: false
+  node_features: true
+  edge_features: false
+  method: standard        # "standard" (z-score) or "minmax"
+  columns_to_normalize: null  # null = all columns; or list of column names
+  stats_file: norm_stats.joblib
+
+# --- Target selection ---
+# null = use all y columns; or list of column indices, e.g. [0, 2]
+target_columns: null
+
+# --- Dataset properties (used for model config interpolation) ---
+num_classes: ???          # Required: set in experiment config
+num_features: null        # Auto-detected after setup()
+num_edge_features: null   # Auto-detected after setup()
+
+# --- Validation ---
+validation: null
+
+# --- Custom training sampler ---
+train_sampler: null

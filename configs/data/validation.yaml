@@ -1,0 +1,48 @@
+# 資料驗證配置
+# Data Validation Configuration
+
+defaults:
+  - _self_
+
+# 是否啟用驗證
+enabled: true
+
+# 嚴格模式：如果驗證失敗則中止訓練
+strict_mode: false
+
+# 自動記錄到 MLflow
+log_to_mlflow: true
+
+# 自動註冊通過驗證的資料集
+auto_register: false
+
+# Registry 儲存路徑
+registry_path: ${paths.data_dir}/.registry
+
+# Tabular 資料驗證
+tabular:
+  max_missing_ratio: 0.1
+  detect_outliers: true
+  outlier_method: "iqr"  # iqr, zscore
+  outlier_threshold: 1.5
+  check_duplicates: true
+  min_rows: 1
+
+# Tensor 資料驗證
+tensor:
+  check_nan: true
+  check_inf: true
+  expected_dtype: null  # 可選：float32, float64
+  check_normalized: false
+
+# Graph 資料驗證 (PyTorch Geometric)
+graph:
+  allow_self_loops: false
+  allow_isolated_nodes: true
+  require_connected: false
+  require_undirected: false
+  check_edge_index_bounds: true
+  min_nodes: 1
+  max_nodes: null
+  min_edges: 0
+  max_edges: null

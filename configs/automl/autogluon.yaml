@@ -1,0 +1,24 @@
+# AutoGluon Tabular configuration
+# Automated machine learning for tabular data
+
+_target_: src.automl.autogluon_tabular.AutoGluonTabularTrainer
+
+# Target column
+label: species
+
+# Problem settings
+problem_type: multiclass  # auto, multiclass, binary, regression
+eval_metric: accuracy     # auto, accuracy, f1, roc_auc, rmse, mae, etc.
+
+# Training settings
+time_limit: 120           # Training time in seconds
+presets: medium_quality   # best_quality, high_quality, medium_quality, good_quality, fast
+
+# Save path
+save_path: ${paths.log_dir}/autogluon/${now:%Y-%m-%d_%H-%M-%S}
+
+# Model exclusions (optional)
+excluded_model_types: []  # e.g., ["KNN", "NN_TORCH", "CAT"]
+
+# Logging
+verbosity: 2  # 0=silent, 1=minimal, 2=default, 3=detailed

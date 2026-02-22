@@ -1,0 +1,21 @@
+# Tabular MLP Backbone configuration
+# MLP with categorical embeddings for tabular data
+
+_target_: src.models.components.backbones.tabular_mlp_backbone.TabularMLPBackbone
+
+# Feature dimensions (from data config)
+numerical_dim: ${data.num_numerical}
+categorical_dims: ${data.categorical_dims}
+
+# Embedding settings
+embedding_dim: 8
+
+# MLP architecture
+hidden_channels: 128
+out_channels: 64
+num_layers: 3
+
+# Regularization
+dropout: 0.1
+use_batch_norm: true
+activation: relu

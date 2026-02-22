@@ -1,0 +1,53 @@
+# @package _global_
+#
+# Penguins DNN Regression Experiment
+# Train a deep neural network to predict body mass
+#
+# Usage:
+#   python src/train.py experiment=penguins_regression
+#   python src/train.py experiment=penguins_regression trainer.max_epochs=200
+
+defaults:
+  - override /data: penguins_regression
+  - override /model: tabular_dnn
+  - override /model/backbone: tabular_mlp
+  - override /model/head: tabular_regression
+  - override /callbacks: default
+  - override /logger: mlflow
+  - override /trainer: default
+
+# Experiment metadata
+tags: ["penguins", "tabular", "dnn", "regression"]
+
+# Random seed for reproducibility
+seed: 42
+
+# Trainer settings
+trainer:
+  min_epochs: 10
+  max_epochs: 100
+
+# Model settings
+model:
+  backbone:
+    hidden_channels: 128
+    num_layers: 3
+    dropout: 0.2
+    embedding_dim: 8
+  optimizer:
+    lr: 0.001
+    weight_decay: 1e-5
+
+# Data settings
+data:
+  batch_size: 32
+
+# Callbacks
+callbacks:
+  model_checkpoint:
+    monitor: "val/loss"
+    mode: "min"
+  early_stopping:
+    monitor: "val/loss"
+    mode: "min"
+    patience: 15

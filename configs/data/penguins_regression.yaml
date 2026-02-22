@@ -1,0 +1,23 @@
+# Penguins dataset configuration for regression task
+# Predicts body_mass_g from other physical measurements
+
+_target_: src.data.penguins_datamodule.PenguinsDataModule
+
+data_dir: ${paths.data_dir}/penguins
+task: regression
+target_col: body_mass_g
+batch_size: 32
+train_val_test_split: [0.7, 0.15, 0.15]
+num_workers: 0
+pin_memory: false
+seed: 42
+
+# Dataset properties (body_mass_g is now the target, not a feature)
+num_numerical: 3  # bill_length_mm, bill_depth_mm, flipper_length_mm
+categorical_dims:
+  island: 3  # Torgersen, Biscoe, Dream
+  sex: 2     # MALE, FEMALE
+num_classes: 1  # regression output
+
+# Custom training sampler (overrides shuffle=True when set)
+train_sampler: null

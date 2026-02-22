@@ -1,0 +1,10 @@
+_target_: src.models.components.backbones.gat_backbone.GATBackbone
+in_channels: ${data.num_features}
+hidden_channels: 8
+out_channels: 64
+num_layers: 2
+dropout: 0.6
+heads: 8
+concat: true
+negative_slope: 0.2
+use_batch_norm: false

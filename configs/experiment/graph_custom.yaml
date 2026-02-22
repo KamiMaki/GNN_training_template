@@ -1,0 +1,61 @@
+# @package _global_
+
+# Example experiment config for custom graph data with GCN
+#
+# Usage:
+#   python src/train.py experiment=graph_custom
+#
+# Override examples:
+#   python src/train.py experiment=graph_custom data.batch_size=64
+#   python src/train.py experiment=graph_custom data.normalize.enabled=true
+#   python src/train.py experiment=graph_custom model/head=graph_classification
+
+defaults:
+  - override /data: graph
+  - override /model: gnn
+  - override /model/backbone: gcn
+  - override /model/head: graph_classification
+  - override /callbacks: default
+  - override /trainer: default
+
+tags: ["custom_graph", "gcn", "graph_classification"]
+
+seed: 42
+
+trainer:
+  min_epochs: 10
+  max_epochs: 100
+
+model:
+  backbone:
+    hidden_channels: 64
+    out_channels: 64
+    num_layers: 3
+    dropout: 0.3
+  optimizer:
+    lr: 0.001
+    weight_decay: 1e-4
+
+data:
+  data_dir: ${paths.data_dir}/my_graphs
+  batch_size: 64
+  num_workers: 4
+  split:
+    method: pattern
+    train_pattern: "train_*.pt"
+    val_pattern: "val_*.pt"
+    test_pattern: "test_*.pt"
+  remove_node_features: []
+  normalize:
+    enabled: true
+    node_features: true
+    method: standard
+  num_classes: 5
+
+callbacks:
+  model_checkpoint:
+    monitor: "val/accuracy"
+    mode: "max"
+  early_stopping:
+    monitor: "val/accuracy"
+    mode: "max"

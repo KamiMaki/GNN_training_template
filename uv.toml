@@ -1,0 +1,23 @@
+# UV Configuration
+# https://docs.astral.sh/uv/reference/settings/
+#
+# This file configures UV package manager settings for the project.
+# Modify the index-url and extra-index-url to use your company's internal PyPI mirror.
+
+[pip]
+# Primary package index URL (default: https://pypi.org/simple)
+# Uncomment and modify to use your company's internal PyPI mirror
+# index-url = "https://your-company-pypi.example.com/simple"
+
+# Additional package indexes to search
+# Useful for internal packages while still accessing public PyPI
+# extra-index-url = ["https://pypi.org/simple"]
+
+# Trusted hosts (for internal mirrors without HTTPS)
+# trusted-host = ["your-company-pypi.example.com"]
+
+# Cache directory (optional)
+# cache-dir = ".uv-cache"
+
+# Timeout for index requests in seconds
+# index-timeout = 30

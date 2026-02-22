@@ -1,0 +1,23 @@
+# Penguins dataset configuration for classification task
+# Predicts penguin species (Adelie, Chinstrap, Gentoo) from physical measurements
+
+_target_: src.data.penguins_datamodule.PenguinsDataModule
+
+data_dir: ${paths.data_dir}/penguins
+task: classification
+target_col: species
+batch_size: 32
+train_val_test_split: [0.7, 0.15, 0.15]
+num_workers: 0
+pin_memory: false
+seed: 42
+
+# Dataset properties (used for model configuration)
+num_numerical: 4  # bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g
+categorical_dims:
+  island: 3  # Torgersen, Biscoe, Dream
+  sex: 2     # MALE, FEMALE
+num_classes: 3  # Adelie, Chinstrap, Gentoo
+
+# Custom training sampler (overrides shuffle=True when set)
+train_sampler: null

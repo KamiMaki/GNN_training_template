@@ -1,0 +1,34 @@
+# MLflow Logger Configuration
+# https://mlflow.org
+#
+# To view the MLflow UI, run:
+#   mlflow ui --backend-store-uri sqlite:///logs/mlflow/mlruns.db
+# Then open http://localhost:5000 in your browser
+
+mlflow:
+  _target_: lightning.pytorch.loggers.mlflow.MLFlowLogger
+
+  # Experiment name - groups related runs together
+  experiment_name: ${task_name}
+
+  # Run name - unique identifier for this run
+  run_name: ${now:%Y-%m-%d_%H-%M-%S}
+
+  # Tracking URI - where to store MLflow data
+  # Using SQLite database for better features and future compatibility
+  # Can also be remote server (e.g., http://mlflow-server:5000)
+  tracking_uri: sqlite:///logs/mlflow/mlruns.db
+
+  # Tags for organizing runs
+  tags:
+    project: lightning-hydra-template
+    task: ${task_name}
+
+  # Prefix for all logged metrics
+  prefix: ""
+
+  # Artifact location (for storing models, plots, etc.)
+  artifact_location: null
+
+  # Log model checkpoints as artifacts
+  log_model: false
