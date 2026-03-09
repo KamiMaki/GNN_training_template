@@ -1,0 +1,44 @@
+# @package _global_
+
+# Main config for full experiment pipeline (train + test)
+# Usage:
+#   python src/main.py                                    # run with defaults
+#   python src/main.py experiment=penguins_dnn             # run a specific experiment
+#   python src/main.py --config-path=../experiments/2026-03-09_12-00-00 --config-name=config  # reproduce
+
+defaults:
+  - _self_
+  - data: mnist
+  - model: mnist
+  - callbacks: default
+  - logger: mlflow
+  - trainer: default
+  - paths: default
+  - extras: default
+  - hydra: experiment
+
+  # experiment configs allow for version control of specific hyperparameters
+  - experiment: null
+
+  # config for hyperparameter optimization
+  - hparams_search: null
+
+  # optional local config for machine/user specific settings
+  - optional local: default
+
+  # debugging config
+  - debug: null
+
+task_name: "experiment"
+
+tags: ["dev"]
+
+# Training and testing are both enabled by default
+train: True
+test: True
+
+# checkpoint path for resuming training
+ckpt_path: null
+
+# seed for reproducibility
+seed: 42

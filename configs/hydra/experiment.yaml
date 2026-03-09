@@ -1,0 +1,12 @@
+# Hydra config for experiment runs
+# Saves outputs to experiments/ folder for easy reproducibility
+
+defaults:
+  - default
+
+# Override output directory to use experiments/ folder
+run:
+  dir: ${paths.root_dir}/experiments/${now:%Y-%m-%d_%H-%M-%S}
+sweep:
+  dir: ${paths.root_dir}/experiments/multiruns/${now:%Y-%m-%d_%H-%M-%S}
+  subdir: ${hydra.job.num}
