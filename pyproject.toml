@@ -21,7 +21,7 @@ dependencies = [
     "mlflow[genai]>=2.10.0",
     # --------- tabular data --------- #
     "pandas>=2.0.0",
-    "scikit-learn>=1.0.0",
+    "scikit-learn>=1.7.2",
     # --------- others --------- #
     "rootutils",
     "rich",
